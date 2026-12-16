@@ -1,0 +1,53 @@
+# CI for the release/v0.7.0 line.
+#
+# The scripts in tools/ci contain the commands. They also run on a developer
+# machine.
+#
+# This CI does not run most of the tests in test/. The Jenkinsfile shows how
+# XMOS ran them. A GitHub runner cannot run them, because they need one or more
+# of these:
+#   - An xcore.ai board with an XTAG adapter. All tests that run xcore code
+#     use xrun: the unit tests of AEC, ADEC, IC, NS and VNR, the HPF test, the
+#     profile tests, the specification tests and the examples.
+#   - XMOS repositories that are not public: the Python models (py_aec, py_ic,
+#     py_vnr) and the audio files of hydra_audio.
+#   - Wake word engines with a licence, for the pipeline tests. These tests
+#     also run for hours.
+# The AGC unit tests need none of these, so they run here on the host.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - "release/v0.7.0"
+
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build_xcore:
+    name: Build for the xcore
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          submodules: recursive
+
+      # The script pins the builder image and the build targets.
+      - name: Build
+        run: tools/ci/build_xcore.sh
+
+  test_host:
+    name: AGC unit tests on the host
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      # The script pins the Unity version.
+      - name: Build and test
+        run: tools/ci/test_host.sh
