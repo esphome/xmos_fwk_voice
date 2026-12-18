@@ -13,7 +13,7 @@ This document describes the process for integrating a TensorFlow Lite model into
 The `xform_model.py <https://github.com/xmos/fwk_voice/blob/develop/modules/lib_vnr/python/utils/xformer/xform_model.py>`_ script automates the above steps. It creates the files mentioned in steps 1-3 above and copies them to the VNR module directory. In addition to that, it also lists down the steps that the user is expected to do manually post running this script.
 These steps include things making sure any old model files if present are deleted and the new files are added to git and all changes are committed. The script does provide a list of files that need removing and adding to git before committing to make this manual step easier.
 
-Ensure you have installed Python 3 and the python requirements listed in `requirements.txt <https://github.com/xmos/fwk_voice/blob/develop/modules/lib_vnr/python/utils/xformer/requirements.txt>`_ in order to run the script. To use the script, run,
+Ensure you have installed Python 3 and the python requirements listed in `requirements.txt <https://github.com/xmos/fwk_voice/blob/release/v0.7.0/modules/lib_vnr/python/utils/xformer/requirements.txt>`_ in order to run the script. To use the script, run,
 
 .. code-block:: console
 
